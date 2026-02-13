@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: white;
+    min-height: 100vh;
+    background: radial-gradient(circle at bottom, #1a0033, #000010 80%);
+}
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+.header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 80px;
+}
+h1 {
+    font-size: 45px;
+    transition: 0.5s;
+}
+.catImage {
+    width: 130px;
+    border-radius: 15px;
+    animation: floatCat 3s ease-in-out infinite;
+}
+@keyframes floatCat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+button {
+    position: relative;
+    z-index: 2;
+    padding: 12px 25px;
+    font-size: 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 15px;
+}
+#yesBtn { background-color: #ff2e63; color: white; }
+#noBtn { background-color: gray; color: white; position: absolute; }
+#letter {
+    position: relative;
+    z-index: 2;
+    display: none;
+    margin-top: 50px;
+    animation: fadeIn 2s ease forwards;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.letterText {
+    width: 70%;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.6;
+}
+.imageSection {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+.herPic {
+    width: 250px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #ff2e63;
+}
+.flowerPic {
+    width: 200px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #ff2e63;
+    animation: floatFlower 4s ease-in-out infinite;
+}
+@keyframes floatFlower {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+.heart {
+    position: absolute;
+    color: #ff2e63;
+    font-size: 24px;
+    animation: float 6s linear infinite;
+    z-index: 1;
+}
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+.firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #ff2e63;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+@keyframes explode {
+    to { transform: translate(var(--x), var(--y)); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1 id="mainTitle">Will you be my Valentine? 💕</h1>
+    <img src="cat.jpg" class="catImage">
+</div>
+
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 😢</button>
+
+<div id="letter">
+    <h2>To My Pretty Kryztel ❤️</h2>
+    <div class="letterText">
+        <p>
+            Happy Valentine’s Day, my love.<br><br>
+            Thank you for staying with me even when I don’t have much yet.<br>
+            Thank you for believing in me and loving me through everything.<br><br>
+            I love you so much. I don’t want anyone else you are the only person I want to be with.<br><br>
+            All I dream of is living in the same house with you someday, peacefully, just the two of us.<br><br>
+            There is nothing else I want in this world except to be by your side.<br>
+            I love you Kryztel ko. ❤️
+        </p>
+    </div>
+    <div class="imageSection">
+        <img src="kryztel.jfif" class="herPic">
+        <img src="flower.png" class="flowerPic">
+    </div>
+</div>
+
+<audio id="bgMusic" src="ikaw at ako.mp3" loop></audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const letter = document.getElementById("letter");
+const music = document.getElementById("bgMusic");
+const mainTitle = document.getElementById("mainTitle");
+
+for(let i=0; i<120; i++){
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.width = star.style.height = Math.random()*3 + "px";
+    star.style.top = Math.random()*100 + "vh";
+    star.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(star);
+}
+
+yesBtn.addEventListener("click", function() {
+    mainTitle.innerText = "YAYYYY I LOVE YOU 💖";
+    mainTitle.style.animation = "pop 1s ease-in-out infinite alternate";
+    letter.style.display = "block";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    music.volume = 0.4;
+    music.play();
+    launchFireworks();
+});
+
+const styleSheet = document.styleSheets[0];
+styleSheet.insertRule("@keyframes pop { from { transform: scale(1); } to { transform: scale(1.1); }", styleSheet.cssRules.length);
+
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    let size = parseInt(window.getComputedStyle(yesBtn).fontSize);
+    yesBtn.style.fontSize = (size + 5) + "px";
+});
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "&#10084;";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+function launchFireworks(){
+    for(let i=0; i<60; i++){
+        let fw = document.createElement("div");
+        fw.className = "firework";
+        fw.style.left = "50vw";
+        fw.style.top = "50vh";
+        fw.style.setProperty('--x', (Math.random()*400-200)+"px");
+        fw.style.setProperty('--y', (Math.random()*400-200)+"px");
+        document.body.appendChild(fw);
+        setTimeout(()=>fw.remove(),1000);
+    }
+}
+</script>
+
+</body>
+</html>
